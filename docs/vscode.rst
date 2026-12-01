@@ -1,10 +1,15 @@
 Visual Studio Code
 ==================
 
-The **Cheat Language Support** extension recognizes files with the ``.cheat``
+The **Cheat Code** extension recognizes files with the ``.cheat``
 extension. It provides syntax highlighting, editor diagnostics, context-aware
 completion and hover information, a document outline, CSS selector navigation,
 and an HTML preview.
+
+The **Cheat Dark** and **Cheat Light** themes use the GitHub Dark Default and
+GitHub Light Default VS Code palettes as their base. Cheat token colors are
+applied only to the ``source.cheat`` TextMate scope, so enabling one of these
+themes does not change highlighting for other languages.
 
 Development setup
 -----------------

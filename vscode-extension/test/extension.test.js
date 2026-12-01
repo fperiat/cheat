@@ -679,10 +679,19 @@ test("Ctrl+S refreshes the preview webview without overriding editor save", asyn
   );
 });
 
-test("Cheat Dark token opacities match the Cheat syntax scopes", async () => {
-  const theme = JSON.parse(
+test("Cheat themes target only source.cheat token scopes", async () => {
+  const manifest = JSON.parse(
+    await readFile(fsPath.join(extensionRoot, "package.json"), "utf8")
+  );
+  const darkTheme = JSON.parse(
     await readFile(
       fsPath.join(extensionRoot, "themes", "cheat-dark-theme.json"),
+      "utf8"
+    )
+  );
+  const lightTheme = JSON.parse(
+    await readFile(
+      fsPath.join(extensionRoot, "themes", "cheat-light-theme.json"),
       "utf8"
     )
   );
@@ -692,31 +701,57 @@ test("Cheat Dark token opacities match the Cheat syntax scopes", async () => {
       "utf8"
     )
   );
-  const colors = new Map(
-    theme.tokenColors.flatMap(({ scope, settings }) =>
-      scope.map((name) => [name, settings.foreground])
+  const tokenNames = JSON.stringify(grammar).match(
+    /"(?:name)"\s*:\s*"[^"]+\.cheat[^"]*"/g
+  );
+
+  assert.ok(
+    manifest.contributes.themes.every(
+      (theme) => theme.path.includes("cheat") && theme.uiTheme
     )
   );
-
-  assert.equal(colors.get("keyword.operator.cheat"), "#F09402B3");
-  assert.equal(
-    colors.get("keyword.operator.cheat.element-delimiter"),
-    "#F09402FF"
+  for (const theme of [darkTheme, lightTheme]) {
+    assert.ok(theme.colors.focusBorder);
+    assert.ok(theme.tokenColors.length > 20);
+    assert.ok(
+      theme.tokenColors.every(({ scope }) => {
+        if (!scope) {
+          return true;
+        }
+        const names = typeof scope === "string" ? [scope] : scope;
+        return names.every(
+          (name) =>
+            name.startsWith("source.cheat ") || !name.includes(".cheat")
+        );
+      })
+    );
+    assert.ok(
+      theme.tokenColors
+        .filter(({ scope }) => {
+          if (!scope) {
+            return false;
+          }
+          const names = typeof scope === "string" ? [scope] : scope;
+          return names.some((name) => name.startsWith("source.cheat "));
+        })
+        .every(({ scope }) => {
+          const names = typeof scope === "string" ? [scope] : scope;
+          return names.every((name) => name.startsWith("source.cheat "));
+        })
+    );
+  }
+  assert.ok(tokenNames?.some((token) => token.includes("comment.line.cheat")));
+  assert.ok(tokenNames?.some((token) => token.includes("keyword.operator")));
+  assert.ok(tokenNames?.some((token) => token.includes("entity.name.tag.cheat")));
+  assert.ok(
+    tokenNames?.some((token) => token.includes("entity.name.class.cheat"))
   );
-  assert.equal(
-    colors.get("keyword.operator.cheat.class-separator"),
-    "#F09402FF"
+  assert.ok(
+    tokenNames?.some((token) =>
+      token.includes("variable.other.attribute-name.cheat")
+    )
   );
-  assert.equal(colors.get("keyword.operator.element.cheat"), "#FE9044FF");
-  assert.equal(colors.get("entity.name.tag.cheat"), "#02C0FFFF");
-  assert.equal(colors.get("entity.name.class.cheat"), "#02FF74FF");
-  assert.equal(
-    colors.get("variable.other.attribute-name.cheat"),
-    "#9CDCFEB3"
-  );
-  assert.equal(colors.get("string.unquoted.cheat"), "#CCCCCCB3");
-  assert.equal(colors.get("comment.line.cheat"), "#6A995580");
-
+  assert.ok(tokenNames?.some((token) => token.includes("string.unquoted.cheat")));
   const element = grammar.repository.element;
   assert.equal(
     element.endCaptures["1"].name,

@@ -1,6 +1,6 @@
 {
-  "name": "cheat-language-support",
-  "displayName": "Cheat Language Support",
+  "name": "cheat-code",
+  "displayName": "Cheat Code",
   "description": "Syntax highlighting and language support for Cheat markup.",
   "version": "0.1.1",
   "publisher": "fperiat",

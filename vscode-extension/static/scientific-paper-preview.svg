@@ -21,7 +21,7 @@
   <circle cx="22" cy="19" r="6" fill="#f14c4c"/>
   <circle cx="44" cy="19" r="6" fill="#e2c08d"/>
   <circle cx="66" cy="19" r="6" fill="#23d18b"/>
-  <text x="720" y="24" text-anchor="middle" fill="#CCCCCC" font-family="Segoe UI, sans-serif" font-size="13">scientific-paper.cheat — Cheat Language Support</text>
+  <text x="720" y="24" text-anchor="middle" fill="#CCCCCC" font-family="Segoe UI, sans-serif" font-size="13">scientific-paper.cheat — Cheat Code</text>
   <rect y="38" width="1440" height="32" fill="#252526"/>
   <text x="28" y="59" fill="#CCCCCC" font-family="Segoe UI, sans-serif" font-size="13">scientific-paper.cheat</text>
   <text x="765" y="59" fill="#CCCCCC" font-family="Segoe UI, sans-serif" font-size="13">HTML Preview</text>

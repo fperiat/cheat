@@ -28,8 +28,28 @@ The library can also be installed directly from the GitHub repository:
 Visual Studio Code extension
 ----------------------------
 
-Install **Cheat Language Support** from a `.vsix` package, or run the extension
-from a repository checkout:
+Recommended installation
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Install **Cheat Code** from the Visual Studio Code Marketplace:
+
+#. Open the Extensions view with :kbd:`Ctrl+Shift+X`.
+#. Search for ``Cheat Code``.
+#. Select the extension published by ``fperiat`` and click **Install**.
+
+You can also install it from the command line:
+
+.. code-block:: console
+
+   code --install-extension fperiat.cheat-code
+
+The marketplace extension requires the Microsoft Python extension. It is
+installed automatically as a dependency.
+
+Development installation
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+To build and run the extension from a repository checkout:
 
 .. code-block:: console
 

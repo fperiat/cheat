@@ -2,6 +2,8 @@
 
 ## 0.1.1
 
+- Base the Cheat Dark and Cheat Light themes on GitHub's dark and light VS Code
+  palettes, while limiting Cheat-specific token colors to `.cheat` files.
 - Allow the scientific paper preview to render TeX mathematics with MathJax.
 - Keep other external scripts blocked by the preview's content security policy.
 
