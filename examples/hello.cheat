@@ -1,12 +1,16 @@
 #html:
 |lang="en"
+
     #head:
+
         #title: Hello
 
     #body:
+
         #main.container.element:
 
             #div.card.brand:
+
                 #h2: Welcome
 
                 #p: This is a simple example of Cheat.
@@ -24,5 +28,4 @@
             |alt="Logo"
             |width=100
             |height=100
-
             

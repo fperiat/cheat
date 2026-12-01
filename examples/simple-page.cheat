@@ -1,48 +1,74 @@
 #html:
 |lang="en"
+
     #head:
+
         #meta
         |charset="utf-8"
+
         #meta
         |name="viewport"
         |content="width=device-width, initial-scale=1"
+
         #link
         |rel="stylesheet"
         |href="simple-page.css"
+
         #title: Northstar - Home
 
     #body:
+
         #header.site-header:
+
             #a.brand:
             |href="/"
+
                 Northstar
 
             #nav:
+
                 #ul:
+
                     #li:
+
                         #a:
                         |href="/"
+
                             Home
+
                     #li:
+
                         #a:
                         |href="/about"
+
                             About
+
                     #li:
+
                         #a:
                         |href="/contact"
+
                             Contact
 
         #main:
+
             #section.hero:
+
                 #h1: Find your next adventure
+
                 #p: Discover practical guides for exploring the outdoors.
+
                 #a.button:
                 |href="/guides"
+
                     Browse the guides
 
             #section.featured:
+
                 #h2: Start exploring
+
                 #p: Read trail guides, packing lists, and stories from the road.
 
         #footer.site-footer:
+
             #p: Copyright 2026 Northstar

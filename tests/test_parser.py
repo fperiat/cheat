@@ -96,6 +96,14 @@ class ParseTests(unittest.TestCase):
         with self.assertRaises(LarkError):
             parse(source)
 
+    def test_inline_and_indented_content_are_mutually_exclusive(self):
+        """Reject mixed element content but permit an escaped line break."""
+        with self.assertRaises(LarkError):
+            parse("#p: inline text\n    indented text\n")
+
+        element = parse("#p: first line&#10;second line\n")[0]
+        self.assertEqual(element.children, (Text("first line&#10;second line"),))
+
 
 if __name__ == "__main__":
     unittest.main()

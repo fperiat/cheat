@@ -7,10 +7,20 @@ const test = require("node:test");
 class MockUri {
   constructor(uriPath) {
     this.path = uriPath;
+    this.fsPath = uriPath;
+    this.scheme = "file";
+  }
+
+  toString() {
+    return `file://${this.path}`;
   }
 
   with(changes) {
     return new MockUri(changes.path);
+  }
+
+  static file(uriPath) {
+    return new MockUri(uriPath);
   }
 
   static joinPath(base, ...segments) {
@@ -32,6 +42,30 @@ class MockLocation {
   }
 }
 
+class MockDiagnostic {
+  constructor(range, message, severity) {
+    Object.assign(this, { range, message, severity });
+  }
+}
+
+class MockCompletionItem {
+  constructor(label, kind) {
+    Object.assign(this, { label, kind });
+  }
+}
+
+class MockMarkdownString {
+  constructor(value) {
+    this.value = value;
+  }
+}
+
+class MockHover {
+  constructor(contents) {
+    this.contents = [contents];
+  }
+}
+
 class MockRange {
   constructor(startLine, startCharacter, endLine, endCharacter) {
     this.startLine = startLine;
@@ -49,17 +83,114 @@ class MockDocumentSymbol {
 }
 
 const providers = {};
+providers.spawn = (_command, _args, _options) => {
+  const child = new (require("node:events").EventEmitter)();
+  child.stdout = new (require("node:events").EventEmitter)();
+  child.stderr = new (require("node:events").EventEmitter)();
+  child.stdout.setEncoding = () => {};
+  child.stderr.setEncoding = () => {};
+  child.stdin = {
+    on() {},
+    end(source) {
+      providers.pythonSource = source;
+      setImmediate(() => {
+        child.stdout.emit("data", providers.renderedHtml);
+        child.emit("close", 0);
+      });
+    },
+  };
+  return child;
+};
 const stylesheetUri = new MockUri("/workspace/examples/article.css");
+const diagnosticCollection = {
+  items: new Map(),
+  set(uri, diagnostics) {
+    this.items.set(uri, diagnostics);
+  },
+  delete(uri) {
+    this.items.delete(uri);
+  },
+  dispose() {},
+};
 const vscode = {
+  CompletionItem: MockCompletionItem,
+  CompletionItemKind: {
+    Keyword: "Keyword",
+    Property: "Property",
+    Value: "Value",
+  },
+  Diagnostic: MockDiagnostic,
+  DiagnosticSeverity: { Error: "Error", Warning: "Warning" },
+  Hover: MockHover,
+  MarkdownString: MockMarkdownString,
   Location: MockLocation,
   Position: MockPosition,
   Range: MockRange,
   DocumentSymbol: MockDocumentSymbol,
   SymbolKind: { Struct: "Struct" },
   Uri: MockUri,
+  ViewColumn: { Beside: "Beside" },
+  commands: {
+    registerCommand(command, callback) {
+      providers.commands = providers.commands || {};
+      providers.commands[command] = callback;
+      if (command === "cheat.previewHtml") {
+        providers.previewCommand = callback;
+      }
+      if (command === "cheat.refreshHtmlPreview") {
+        providers.refreshPreviewCommand = callback;
+      }
+      return { dispose() {} };
+    },
+  },
+  window: {
+    activeTextEditor: undefined,
+    async showInformationMessage(message) {
+      providers.informationMessage = message;
+    },
+    async showErrorMessage(message) {
+      providers.errorMessage = message;
+    },
+    createWebviewPanel(...args) {
+      const panel = {
+        args,
+        webview: {
+          cspSource: "vscode-webview-resource:",
+          asWebviewUri(uri) {
+            return {
+              toString: () =>
+                `https://webview/${uri.path.replace(/^\/+/, "")}`,
+            };
+          },
+        },
+        dispose() {},
+        onDidDispose(listener) {
+          this.disposalListener = listener;
+          return { dispose() {} };
+        },
+        reveal() {
+          this.reveals = (this.reveals || 0) + 1;
+        },
+      };
+      providers.previewPanel = panel;
+      return panel;
+    },
+  },
   languages: {
+    createDiagnosticCollection() {
+      providers.diagnostics = diagnosticCollection;
+      return diagnosticCollection;
+    },
+    registerCompletionItemProvider(_selector, provider) {
+      providers.completions = provider;
+      return { dispose() {} };
+    },
     registerDefinitionProvider(_selector, provider) {
       providers.definitions = provider;
+      return { dispose() {} };
+    },
+    registerHoverProvider(_selector, provider) {
+      providers.hovers = provider;
       return { dispose() {} };
     },
     registerDocumentSymbolProvider(_selector, provider) {
@@ -69,6 +200,23 @@ const vscode = {
   },
   workspace: {
     workspaceFolders: [{ uri: new MockUri("/workspace") }],
+    textDocuments: [],
+    onDidChangeTextDocument(listener) {
+      providers.documentChanged = listener;
+      return { dispose() {} };
+    },
+    onDidCloseTextDocument(listener) {
+      providers.documentClosed = listener;
+      return { dispose() {} };
+    },
+    onDidOpenTextDocument(listener) {
+      providers.documentOpened = listener;
+      return { dispose() {} };
+    },
+    onDidSaveTextDocument(listener) {
+      providers.documentSaved = listener;
+      return { dispose() {} };
+    },
     async findFiles() {
       return [stylesheetUri];
     },
@@ -86,11 +234,20 @@ Module._load = function (request, parent, isMain) {
   if (request === "vscode") {
     return vscode;
   }
+  if (request === "node:child_process") {
+    return {
+      ...originalLoad.call(this, request, parent, isMain),
+      spawn: providers.spawn,
+    };
+  }
   return originalLoad.call(this, request, parent, isMain);
 };
 
 try {
-  require("../extension.js").activate({ subscriptions: [] });
+  require("../extension.js").activate({
+    extensionPath: process.cwd(),
+    subscriptions: [],
+  });
 } finally {
   Module._load = originalLoad;
 }
@@ -117,6 +274,27 @@ async function createArticleDocument() {
     },
   };
   return { document, lines };
+}
+
+/**
+ * Create a minimal Cheat text document for language-provider tests.
+ *
+ * @param {string} source Document contents.
+ * @param {string} [documentPath] Mock document path.
+ * @returns {object} Text-document API backed by the supplied source.
+ */
+function createDocument(source, documentPath = "/workspace/test.cheat") {
+  const lines = source.split(/\r?\n/);
+  return {
+    languageId: "cheat",
+    uri: new MockUri(documentPath),
+    getText() {
+      return source;
+    },
+    lineAt(line) {
+      return { text: lines[line] };
+    },
+  };
 }
 
 test("element and class names navigate to selectors in linked CSS", async () => {
@@ -165,6 +343,199 @@ test("the sticky outline contains nested elements but no text or attributes", as
   assert.ok(symbols.every((symbol) => symbol.name.startsWith("#")));
 });
 
+test("the sticky outline includes and truncates inline text", () => {
+  const longText = "x".repeat(90);
+  const document = createDocument(
+    `#section: Overview\n#h2: ${longText}\n#div:\n`
+  );
+  const symbols = providers.symbols.provideDocumentSymbols(document);
+
+  assert.equal(symbols[0].name, "#section: Overview");
+  assert.equal(symbols[1].name, `#h2: ${"x".repeat(80)}...`);
+  assert.equal(symbols[2].name, "#div");
+});
+
+test("syntax errors and unknown elements produce error and warning diagnostics", () => {
+  const document = createDocument("#main:\n    #broken?\n#paragraf: text\n");
+  providers.documentOpened(document);
+
+  const diagnostics = providers.diagnostics.items.get(document.uri);
+  assert.ok(
+    diagnostics.some(
+      (diagnostic) =>
+        diagnostic.severity === vscode.DiagnosticSeverity.Error &&
+        diagnostic.message.includes("Invalid element declaration")
+    )
+  );
+  assert.ok(
+    diagnostics.some(
+      (diagnostic) =>
+        diagnostic.severity === vscode.DiagnosticSeverity.Warning &&
+        diagnostic.message.includes("<paragraf>")
+    )
+  );
+
+  const correctedDocument = createDocument("#main:\n    #p: Ready\n");
+  correctedDocument.uri = document.uri;
+  providers.documentChanged({ document: correctedDocument });
+  assert.deepEqual(
+    providers.diagnostics.items.get(document.uri),
+    []
+  );
+});
+
+test("malformed and unattached attributes produce error diagnostics", () => {
+  const document = createDocument("|orphan\n#main:\n    |not valid\n");
+  providers.documentOpened(document);
+
+  const diagnostics = providers.diagnostics.items.get(document.uri);
+  assert.ok(
+    diagnostics.some((diagnostic) =>
+      diagnostic.message.includes("must follow an element declaration")
+    )
+  );
+  assert.ok(
+    diagnostics.some((diagnostic) =>
+      diagnostic.message.includes("Invalid attribute")
+    )
+  );
+});
+
+test("indentation beneath an element without a colon is an error", () => {
+  const document = createDocument("#main:\n    #p\n        text\n");
+  providers.documentOpened(document);
+
+  const diagnostics = providers.diagnostics.items.get(document.uri);
+  assert.ok(
+    diagnostics.some(
+      (diagnostic) =>
+        diagnostic.severity === vscode.DiagnosticSeverity.Error &&
+        diagnostic.message.includes("Indentation can only increase")
+    )
+  );
+});
+
+test("inline text and indented content are mutually exclusive", () => {
+  const mixedDocument = createDocument("#p: inline text\n    #strong: child\n");
+  providers.documentOpened(mixedDocument);
+
+  const mixedDiagnostics = providers.diagnostics.items.get(mixedDocument.uri);
+  assert.ok(
+    mixedDiagnostics.some(
+      (diagnostic) =>
+        diagnostic.severity === vscode.DiagnosticSeverity.Error &&
+        diagnostic.message.includes("mutually exclusive")
+    )
+  );
+
+  const escapedBreakDocument = createDocument("#p: first&#10;second\n");
+  providers.documentOpened(escapedBreakDocument);
+  assert.deepEqual(
+    providers.diagnostics.items.get(escapedBreakDocument.uri),
+    []
+  );
+});
+
+test("hovering an element name shows its description", () => {
+  const document = createDocument("#article.post:\n");
+  const hover = providers.hovers.provideHover(
+    document,
+    new MockPosition(0, 2)
+  );
+
+  assert.match(hover.contents[0].value, /article element represents/);
+  assert.match(
+    hover.contents[0].value,
+    /developer\.mozilla\.org\/docs\/Web\/HTML\/Reference\/Elements\/article/
+  );
+  assert.equal(
+    providers.hovers.provideHover(document, new MockPosition(0, 10)),
+    undefined
+  );
+
+  const attributeDocument = createDocument('#a\n|href="/about"\n');
+  const attributeHover = providers.hovers.provideHover(
+    attributeDocument,
+    new MockPosition(1, 3)
+  );
+  assert.match(attributeHover.contents[0].value, /URL/);
+  assert.match(attributeHover.contents[0].value, /developer\.mozilla\.org/);
+});
+
+test("completion suggests tags, attributes, and common attribute values", () => {
+  const tagDocument = createDocument("#ma");
+  const tagItems = providers.completions.provideCompletionItems(
+    tagDocument,
+    new MockPosition(0, 3)
+  );
+  assert.ok(tagItems.some((item) => item.label === "main"));
+  const articleItem = tagItems.find((item) => item.label === "article");
+  assert.match(articleItem.documentation.value, /self-contained/);
+  assert.match(articleItem.documentation.value, /developer\.mozilla\.org/);
+
+  const attributeDocument = createDocument("#input\n|ty");
+  const attributeItems = providers.completions.provideCompletionItems(
+    attributeDocument,
+    new MockPosition(1, 3)
+  );
+  assert.ok(attributeItems.some((item) => item.label === "type"));
+
+  const hrefDocument = createDocument("#a\n|h");
+  const hrefItems = providers.completions.provideCompletionItems(
+    hrefDocument,
+    new MockPosition(1, 2)
+  );
+  const hrefItem = hrefItems.find((item) => item.label === "href");
+  assert.match(hrefItem.documentation.value, /URL/);
+  assert.match(hrefItem.documentation.value, /developer\.mozilla\.org/);
+
+  const valueDocument = createDocument('#input\n|type="te');
+  const valueItems = providers.completions.provideCompletionItems(
+    valueDocument,
+    new MockPosition(1, valueDocument.lineAt(1).text.length)
+  );
+  assert.ok(valueItems.some((item) => item.label === "text"));
+});
+
+test("checked-in Cheat examples have no syntax error diagnostics", async () => {
+  for (const file of [
+    "article.cheat",
+    "hello.cheat",
+    "letter.cheat",
+    "scientific-paper.cheat",
+    "simple-page.cheat",
+  ]) {
+    const source = await readFile(
+      path.join(process.cwd(), "examples", file),
+      "utf8"
+    );
+    const document = createDocument(source, `/workspace/examples/${file}`);
+    providers.documentOpened(document);
+
+    const diagnostics = providers.diagnostics.items.get(document.uri);
+    assert.ok(
+      diagnostics.every(
+        (diagnostic) =>
+          diagnostic.severity !== vscode.DiagnosticSeverity.Error
+      ),
+      `${file} should not report syntax errors`
+    );
+  }
+});
+
+test("the test document has no syntax error diagnostics", async () => {
+  const source = await readFile(path.join(process.cwd(), "test.cheat"), "utf8");
+  const document = createDocument(source, "/workspace/test.cheat");
+  providers.documentOpened(document);
+
+  const diagnostics = providers.diagnostics.items.get(document.uri);
+  assert.ok(
+    diagnostics.every(
+      (diagnostic) => diagnostic.severity !== vscode.DiagnosticSeverity.Error
+    )
+  );
+});
+
 test("language configuration keeps the first Enter and indents on the second", async () => {
   const config = JSON.parse(
     await readFile(
@@ -179,4 +550,72 @@ test("language configuration keeps the first Enter and indents on the second", a
   assert.equal(indentChild.action.indent, "indent");
   assert.ok(new RegExp(indentChild.previousLineText).test("    |width=100"));
   assert.ok(new RegExp(indentChild.previousLineText).test("    #div:"));
+});
+
+test("Cheat documents wrap long lines with an extra indentation level", async () => {
+  const manifest = JSON.parse(
+    await readFile(path.join(process.cwd(), "package.json"), "utf8")
+  );
+  const defaults = manifest.contributes.configurationDefaults["[cheat]"];
+
+  assert.equal(defaults["editor.wordWrap"], "on");
+  assert.equal(defaults["editor.wrappingIndent"], "indent");
+});
+
+test("the HTML preview button renders and refreshes the active Cheat document", async () => {
+  let source =
+    '#html:\n    #head:\n        #link\n        |rel="stylesheet"\n        |href="article.css"\n    #body:\n        #p: Preview me\n';
+  const document = createDocument(source, "/workspace/examples/preview.cheat");
+  document.getText = () => source;
+  providers.renderedHtml =
+    '<html><head><link rel="stylesheet" href="article.css"/></head><body><p>Preview me</p></body></html>\n';
+  vscode.window.activeTextEditor = { document };
+
+  await providers.previewCommand();
+
+  assert.equal(providers.pythonSource, source);
+  assert.equal(providers.previewPanel.args[0], "cheatHtmlPreview");
+  assert.equal(providers.previewPanel.args[2], vscode.ViewColumn.Beside);
+  assert.match(providers.previewPanel.webview.html, /<iframe id="rendered"/);
+  assert.match(providers.previewPanel.webview.html, />Code<\/button>/);
+  assert.match(providers.previewPanel.webview.html, /opacity: 0\.35/);
+  assert.match(
+    providers.previewPanel.webview.html,
+    /https:\/\/webview\/workspace\/examples\/article\.css/
+  );
+  assert.match(providers.previewPanel.webview.html, /\.site-header/);
+  assert.match(
+    providers.previewPanel.webview.html,
+    /rendered\.srcdoc = .*Preview me/
+  );
+  assert.match(providers.previewPanel.webview.html, /<pre id="source" hidden>/);
+
+  source = "#p: Updated\n";
+  providers.renderedHtml = "<p>Updated</p>\n";
+  const panel = providers.previewPanel;
+  await providers.documentSaved(document);
+  assert.equal(panel.reveals || 0, 0);
+
+  await providers.refreshPreviewCommand();
+
+  assert.equal(providers.previewPanel, panel);
+  assert.equal(panel.reveals || 0, 0);
+  assert.equal(providers.pythonSource, source);
+  assert.match(providers.previewPanel.webview.html, /rendered\.srcdoc = .*Updated/);
+});
+
+test("Ctrl+S refreshes the preview webview without overriding editor save", async () => {
+  const manifest = JSON.parse(
+    await readFile(path.join(process.cwd(), "package.json"), "utf8")
+  );
+  const binding = manifest.contributes.keybindings.find(
+    (item) => item.command === "cheat.refreshHtmlPreview"
+  );
+
+  assert.equal(binding.key, "ctrl+s");
+  assert.equal(binding.mac, "cmd+s");
+  assert.equal(
+    binding.when,
+    "activeWebviewPanelId == cheatHtmlPreview"
+  );
 });

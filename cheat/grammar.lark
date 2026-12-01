@@ -6,7 +6,8 @@ start: statement*
           | _NL
 
 element: element_head _NL attribute_line*
-       | element_head ":" [inline_body] _NL attribute_line* [_INDENT statement+ _DEDENT]
+       | element_head ":" _NL attribute_line* [_INDENT statement+ _DEDENT]
+       | element_head ":" inline_body _NL attribute_line*
 
 element_head: "#" TAG class_modifier*
 

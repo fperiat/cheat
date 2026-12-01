@@ -1,5 +1,5 @@
-"""Parse documents written in the experimental Cheat markup language.
+"""Parse and render documents written in the experimental Cheat language.
 
-The package currently exposes its parser and immutable abstract syntax tree
-types through :mod:`cheat.parser`. HTML rendering is not implemented yet.
+The parser and immutable abstract syntax tree types are available through
+:mod:`cheat.parser`. AST nodes can be rendered as HTML with :mod:`cheat.html`.
 """

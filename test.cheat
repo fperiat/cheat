@@ -1,6 +1,5 @@
 #html.page:
 |lang="en"
-|data-version=1
 
     #head:
 
@@ -13,7 +12,9 @@
     #body:
     
         #main.container.content:
+
             #: A single-line comment.
+
             #: A continued comment begins here.
             |  This is the continuation line.
             |  It remains part of the comment.
@@ -29,13 +30,14 @@
                 #a.button:
                 |href="/docs/getting-started"
                 |target=_blank
+
                     Read the documentation
 
                 #img
                 |src="/images/example.png"
                 |alt="An example image"
                 |width=320
-                
+
                 #input
                 |type="text"
                 |name="query"

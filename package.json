@@ -17,6 +17,9 @@
     "vscode": "^1.83.0"
   },
   "main": "./extension.js",
+  "dependencies": {
+    "vscode-html-languageservice": "^5.6.2"
+  },
   "activationEvents": [
     "onLanguage:cheat"
   ],
@@ -25,6 +28,34 @@
     "Themes"
   ],
   "contributes": {
+    "commands": [
+      {
+        "command": "cheat.previewHtml",
+        "title": "Preview Cheat as HTML"
+      },
+      {
+        "command": "cheat.refreshHtmlPreview",
+        "title": "Refresh Cheat HTML Preview"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "cheat.refreshHtmlPreview",
+        "key": "ctrl+s",
+        "mac": "cmd+s",
+        "when": "activeWebviewPanelId == cheatHtmlPreview"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cheat.previewHtml",
+          "when": "editorLangId == cheat",
+          "group": "navigation",
+          "icon": "$(open-preview)"
+        }
+      ]
+    },
     "languages": [
       {
         "id": "cheat",
@@ -68,6 +99,8 @@
       "[cheat]": {
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
+        "editor.wordWrap": "on",
+        "editor.wrappingIndent": "indent",
         "editor.stickyScroll.enabled": true,
         "editor.stickyScroll.defaultModel": "outlineModel"
       }
