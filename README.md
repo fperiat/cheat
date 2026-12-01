@@ -1,9 +1,22 @@
-# Cheat
+
+
+<h1><img src="vscode-extension/static/icon.png" alt="Cheat icon" width="25" height="25">Cheat:</h1>
+
+
+> *A small, readable, indentation-based syntax for HTML*
 
 Cheat is an experimental, indentation-based syntax for HTML, with a Python
 parser/renderer and a Visual Studio Code extension.
 
-![Illustrative VS Code editor and preview for the scientific-paper example](vscode-extension/static/scientific-paper-preview.svg)
+<h2><img src="vscode-extension/static/icon.png" alt="Cheat icon" width="20" height="20">Motivation:</h2>
+
+Cheat aims to simplify HTML authoring by providing a more concise and readable syntax, inspired by Python's indentation rules. It allows developers to write HTML structures without the clutter of closing tags and nested angle brackets, making the code easier to read and maintain.
+
+The goal is not to replace HTML entirely, but to offer an alternative syntax that can improve readability and reduce boilerplate for certain types of documents, like scientific papers or technical articles.
+
+<h3><img src="vscode-extension/static/icon.png" alt="Cheat icon" width="15" height="15">Example:</h3>
+
+![Illustrative VS Code editor and preview for the scientific-paper example](https://raw.githubusercontent.com/fperiat/cheat/refs/heads/main/vscode-extension/static/scientific-paper-preview.svg)
 
 *Illustrative SVG mockup, not a live VS Code capture.*
 
@@ -32,28 +45,8 @@ shows the source and its rendered HTML preview side by side:
 </article>
 ```
 
-## Local development
+<h2><img src="vscode-extension/static/icon.png" alt="Cheat icon" width="20" height="20">Documentation:</h2>
 
-1. Install the Python package and test dependencies:
-   `python -m pip install -e "python-lib[test]"`
-2. Install and test the extension:
-   `cd vscode-extension; npm ci; npm test`
-3. Open the repository in VS Code, press **F5**, and open
-   `vscode-extension/examples/scientific-paper.cheat`. Run **Cheat: Check Python
-   Library** to verify the active interpreter.
+More examples are available in the [examples directory](vscode-extension/examples) of the repository.
 
-The Python library can also be installed from Git with
-`python -m pip install "git+https://github.com/fperiat/cheat.git#subdirectory=python-lib"`.
-
-## Documentation
-
-The documentation source is in `docs/` and is built with Sphinx using the
-Read the Docs theme. To build it locally:
-
-1. Install the documentation dependencies:
-   `python -m pip install -r docs/requirements.txt`
-2. Build the HTML site:
-   `python -m sphinx -W --keep-going -b html docs docs/_build/html`
-
-The generated site is in `docs/_build/html/`. The repository includes a
-Read the Docs configuration in `.readthedocs.yaml`.
+You can find the full documentation and additional examples on the [online documentation](https://cheat-code.readthedocs.io) website.
