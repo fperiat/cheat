@@ -423,8 +423,15 @@ suggestions are built in and work without an AI service.
 
 Use the **Preview Cheat as HTML** button in the editor title bar to open a
 side-by-side preview. Locally linked CSS stylesheets are included in the
-rendered page. The rendered page is shown by default; use **Code** to switch to
-the generated markup. Previewing requires Python and the dependencies listed
+rendered page. The preview permits the MathJax 3.2.2 script used by the
+scientific paper example to render TeX math; other external scripts remain
+blocked. The rendered page is shown by default; use **Code** to switch to the
+generated markup.
+
+> **Note:** Syntax highlighting inside code snippets is not rendered in the
+> preview yet.
+
+Previewing requires Python and the dependencies listed
 in `requirements.txt` to be installed. The preview runs the executable named by
 the `cheat.pythonPath` setting (default: `python`). Install `lark` in that
 interpreter with `python -m pip install lark`; if you change the setting, run
@@ -640,7 +647,6 @@ Possible future experiments:
 
 - [ ] Inline emphasis
 - [ ] Links and other lightweight inline syntax
-- [ ] Raw HTML escape syntax
 - [ ] Formatter
 - [x] Syntax highlighting
 - [x] Editor integration

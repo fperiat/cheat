@@ -601,7 +601,7 @@ test("the HTML preview button renders and refreshes the active Cheat document", 
   const document = createDocument(source, "/workspace/examples/preview.cheat");
   document.getText = () => source;
   providers.renderedHtml =
-    '<html><head><link rel="stylesheet" href="article.css"/></head><body><p>Preview me</p></body></html>\n';
+    '<html><head><link rel="stylesheet" href="article.css"/><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body><p>Preview me</p></body></html>\n';
   vscode.window.activeTextEditor = { document };
 
   await providers.previewCommand();
@@ -612,6 +612,10 @@ test("the HTML preview button renders and refreshes the active Cheat document", 
   assert.match(providers.previewPanel.webview.html, /<iframe id="rendered"/);
   assert.match(providers.previewPanel.webview.html, />Code<\/button>/);
   assert.match(providers.previewPanel.webview.html, /opacity: 0\.35/);
+  assert.match(
+    providers.previewPanel.webview.html,
+    /script-src 'nonce-[^']+' https:\/\/cdn\.jsdelivr\.net\/npm\/mathjax@3\.2\.2\/es5\/tex-chtml\.js(?:;|")/
+  );
   assert.match(
     providers.previewPanel.webview.html,
     /https:\/\/webview\/workspace\/examples\/article\.css/

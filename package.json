@@ -2,7 +2,7 @@
   "name": "cheat-language-support",
   "displayName": "Cheat Language Support",
   "description": "Syntax highlighting and language support for Cheat markup.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "fperiat",
   "icon": "static/icon.png",
   "license": "MIT",

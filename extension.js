@@ -2,6 +2,9 @@ const { getDefaultHTMLDataProvider } = require("vscode-html-languageservice");
 const { spawn } = require("node:child_process");
 const path = require("node:path");
 
+const MATHJAX_SCRIPT_SOURCE =
+  "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js";
+
 /**
  * Match a Cheat element header and capture its indentation, selector text, and
  * child-content marker. The expression intentionally excludes plain-text lines.
@@ -1074,7 +1077,7 @@ function createPreviewHtml(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; img-src ${cspSource} https: data:; style-src ${cspSource} 'unsafe-inline' https:; font-src ${cspSource} https: data:; script-src 'nonce-${nonce}'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; img-src ${cspSource} https: data:; style-src ${cspSource} 'unsafe-inline' https:; font-src ${cspSource} https: data:; script-src 'nonce-${nonce}' ${MATHJAX_SCRIPT_SOURCE}">
   <title>HTML Preview</title>
   <style nonce="${nonce}">
     body { margin: 0; color: var(--vscode-editor-foreground); background: var(--vscode-editor-background); font-family: var(--vscode-font-family); }
