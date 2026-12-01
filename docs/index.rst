@@ -19,7 +19,6 @@ Visual Studio Code extension.
    :caption: Reference
 
    api
-   hosting
 
 Project links
 -------------
