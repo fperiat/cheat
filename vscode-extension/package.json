@@ -2,7 +2,7 @@
   "name": "cheat-code",
   "displayName": "Cheat Code",
   "description": "Syntax highlighting and language support for Cheat markup.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "fperiat",
   "icon": "static/icon.png",
   "license": "MIT",

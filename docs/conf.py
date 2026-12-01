@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python-lib" / "src
 project = "Cheat"
 copyright = "2026, fperiat"
 author = "fperiat"
-release = "0.1.1"
+release = "0.1.2"
 
 extensions = [
     "sphinx.ext.autodoc",
