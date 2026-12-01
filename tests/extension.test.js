@@ -84,6 +84,7 @@ class MockDocumentSymbol {
 
 const providers = {};
 providers.spawn = (_command, _args, _options) => {
+  providers.pythonCommand = _command;
   const child = new (require("node:events").EventEmitter)();
   child.stdout = new (require("node:events").EventEmitter)();
   child.stderr = new (require("node:events").EventEmitter)();
@@ -219,6 +220,13 @@ const vscode = {
     },
     async findFiles() {
       return [stylesheetUri];
+    },
+    getConfiguration() {
+      return {
+        get(_setting, defaultValue) {
+          return defaultValue;
+        },
+      };
     },
     fs: {
       async readFile(uri) {
@@ -560,6 +568,31 @@ test("Cheat documents wrap long lines with an extra indentation level", async ()
 
   assert.equal(defaults["editor.wordWrap"], "on");
   assert.equal(defaults["editor.wrappingIndent"], "indent");
+});
+
+test("the HTML preview uses the configured Python executable", async () => {
+  const source = "#p: Preview me\n";
+  const document = createDocument(source, "/workspace/preview.cheat");
+  const manifest = JSON.parse(
+    await readFile(path.join(process.cwd(), "package.json"), "utf8")
+  );
+  assert.equal(
+    manifest.contributes.configuration.properties["cheat.pythonPath"].default,
+    "python"
+  );
+  vscode.workspace.getConfiguration = () => ({
+    get(setting, defaultValue) {
+      assert.equal(setting, "pythonPath");
+      assert.equal(defaultValue, "python");
+      return "C:\\Python\\python.exe";
+    },
+  });
+  providers.renderedHtml = "<p>Preview me</p>\n";
+  vscode.window.activeTextEditor = { document };
+
+  await providers.previewCommand();
+
+  assert.equal(providers.pythonCommand, "C:\\Python\\python.exe");
 });
 
 test("the HTML preview button renders and refreshes the active Cheat document", async () => {

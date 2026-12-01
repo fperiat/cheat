@@ -947,14 +947,15 @@ function createDefinitionProvider(vscode) {
  *
  * @param {string} source Cheat source document.
  * @param {string} extensionPath Absolute path to the extension.
+ * @param {string} pythonPath Executable used to run the Python renderer.
  * @returns {Promise<string>} Rendered HTML.
  * @throws {Error} If Python or the Cheat rendering dependencies are unavailable,
  *   or if the source cannot be parsed and rendered.
  */
-function renderCheatToHtml(source, extensionPath) {
+function renderCheatToHtml(source, extensionPath, pythonPath) {
   return new Promise((resolve, reject) => {
     const childProcess = spawn(
-      "python",
+      pythonPath,
       [
         "-c",
         "import sys; from cheat.html import to_html; sys.stdout.write(to_html(sys.stdin.read()))",
@@ -1116,7 +1117,14 @@ function createPreviewHtml(
  * @returns {Promise<object>} Rendered content and its allowed resource roots.
  */
 async function loadPreviewData(document, vscode, extensionPath) {
-  const html = await renderCheatToHtml(document.getText(), extensionPath);
+  const pythonPath = vscode.workspace
+    .getConfiguration("cheat")
+    .get("pythonPath", "python");
+  const html = await renderCheatToHtml(
+    document.getText(),
+    extensionPath,
+    pythonPath
+  );
   const stylesheetUris = getStylesheetReferences(document, vscode);
   const stylesheetContents = await Promise.all(
     stylesheetUris.map(async (uri) =>

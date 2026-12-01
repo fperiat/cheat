@@ -4,8 +4,16 @@
   "description": "Syntax highlighting and language support for Cheat markup.",
   "version": "0.1.0",
   "publisher": "fperiat",
+  "icon": "static/icon.png",
   "license": "MIT",
   "homepage": "https://github.com/fperiat/cheat#readme",
+  "keywords": [
+    "cheat",
+    "markup",
+    "html",
+    "syntax",
+    "language"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/fperiat/cheat.git"
@@ -17,6 +25,10 @@
     "vscode": "^1.83.0"
   },
   "main": "./extension.js",
+  "scripts": {
+    "test": "node --test tests/extension.test.js && python -m unittest discover -s tests -v",
+    "vscode:prepublish": "npm test"
+  },
   "dependencies": {
     "vscode-html-languageservice": "^5.6.2"
   },
@@ -95,6 +107,16 @@
         "path": "./themes/cheat-file-icon-theme.json"
       }
     ],
+    "configuration": {
+      "title": "Cheat",
+      "properties": {
+        "cheat.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Executable used to run the Python HTML preview renderer."
+        }
+      }
+    },
     "configurationDefaults": {
       "[cheat]": {
         "editor.tabSize": 4,

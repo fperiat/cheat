@@ -402,7 +402,10 @@ so they remain distinct from attribute lines.
 
 ## VS Code Extension
 
-The workspace includes syntax highlighting and editor support for `.cheat` files.
+The VS Code extension provides syntax highlighting and editor support for
+`.cheat` files. Install **Cheat Language Support** from the Extensions view or
+install a packaged `.vsix` file with **Extensions: Install from VSIX...**.
+
 Use **Go to Definition** (`F12` or **Alt+Click** with this workspace's settings) on an element name such as `#article`
 or a class such as `.post` to jump to matching selectors in CSS. The extension
 searches stylesheets linked from the Cheat document first, then a sibling CSS file
@@ -422,9 +425,17 @@ Use the **Preview Cheat as HTML** button in the editor title bar to open a
 side-by-side preview. Locally linked CSS stylesheets are included in the
 rendered page. The rendered page is shown by default; use **Code** to switch to
 the generated markup. Previewing requires Python and the dependencies listed
-in `requirements.txt` to be installed. Saving a Cheat file with **Ctrl+S**
-refreshes its open preview; pressing **Ctrl+S** while the preview is focused
-also refreshes it (**Cmd+S** on macOS).
+in `requirements.txt` to be installed. The preview runs the executable named by
+the `cheat.pythonPath` setting (default: `python`). Install `lark` in that
+interpreter with `python -m pip install lark`; if you change the setting, run
+the equivalent command with your selected executable. From a source checkout,
+use `python -m pip install -r requirements.txt`. Saving a Cheat file with
+**Ctrl+S** refreshes its open preview; pressing **Ctrl+S** while the preview is
+focused also refreshes it (**Cmd+S** on macOS).
+
+The syntax highlighting, diagnostics, completions, hovers, CSS navigation, and
+document outline do not require Python. Only HTML previewing uses the Python
+renderer.
 
 ## Architecture
 
@@ -598,6 +609,19 @@ node --test tests/extension.test.js
 For extension development, open the repository in VS Code and start the
 **Run Extension** launch configuration. In the Extension Development Host,
 open a `.cheat` file to test syntax highlighting and CSS navigation.
+
+Run `npm test` to validate the extension and Python implementation. Package the
+Marketplace extension as a `.vsix` with `npx --yes @vscode/vsce package`; the
+prepublish hook runs the test suite before packaging.
+
+### Publishing to the Visual Studio Marketplace
+
+The `publish.yml` GitHub Actions workflow publishes the extension when a GitHub
+Release is published. Before using it, create a Trusted Publishing policy for
+the `fperiat/cheat` repository and the `publish.yml` workflow, leaving the
+environment field empty. Update the extension version in `package.json` before
+creating each release. The workflow publishes with OIDC and does not require a
+Marketplace personal access token.
 
 ## Roadmap
 
