@@ -16,28 +16,42 @@
       "name": "Cheat comments",
       "scope": ["comment.line.cheat"],
       "settings": {
-        "foreground": "#6A9955"
+        "foreground": "#6A995580"
       }
     },
     {
       "name": "Cheat delimiters",
       "scope": ["keyword.operator.cheat"],
       "settings": {
-        "foreground": "#F09402"
+        "foreground": "#F09402B3"
+      }
+    },
+    {
+      "name": "Cheat element delimiters",
+      "scope": ["keyword.operator.cheat.element-delimiter"],
+      "settings": {
+        "foreground": "#F09402FF"
+      }
+    },
+    {
+      "name": "Cheat class separators",
+      "scope": ["keyword.operator.cheat.class-separator"],
+      "settings": {
+        "foreground": "#F09402FF"
       }
     },
     {
       "name": "Cheat element markers",
       "scope": ["keyword.operator.element.cheat"],
       "settings": {
-        "foreground": "#FE9044"
+        "foreground": "#FE9044FF"
       }
     },
     {
       "name": "Cheat element names",
       "scope": ["entity.name.tag.cheat"],
       "settings": {
-        "foreground": "#02C0FF",
+        "foreground": "#02C0FFFF",
         "fontStyle": "bold underline"
       }
     },
@@ -45,7 +59,7 @@
       "name": "Cheat classes",
       "scope": ["entity.name.class.cheat"],
       "settings": {
-        "foreground": "#02FF74",
+        "foreground": "#02FF74FF",
         "fontStyle": "underline"
       }
     },
@@ -53,7 +67,7 @@
       "name": "Cheat attribute names",
       "scope": ["variable.other.attribute-name.cheat"],
       "settings": {
-        "foreground": "#9CDCFE",
+        "foreground": "#9CDCFEB3",
         "fontStyle": "italic"
       }
     },
@@ -61,7 +75,7 @@
       "name": "Cheat quoted strings",
       "scope": ["string.quoted.double.cheat"],
       "settings": {
-        "foreground": "#CE9178",
+        "foreground": "#CE9178B3",
         "fontStyle": "italic"
       }
     },
@@ -69,21 +83,21 @@
       "name": "Cheat unquoted attribute values",
       "scope": ["string.unquoted.attribute-value.cheat"],
       "settings": {
-        "foreground": "#CE9178"
+        "foreground": "#CE9178B3"
       }
     },
     {
       "name": "Cheat unquoted values and inline text",
       "scope": ["string.unquoted.cheat"],
       "settings": {
-        "foreground": "#CCCCCC"
+        "foreground": "#CCCCCCB3"
       }
     },
     {
       "name": "Cheat escape sequences",
       "scope": ["constant.character.escape.cheat"],
       "settings": {
-        "foreground": "#D7BA7D"
+        "foreground": "#D7BA7DB3"
       }
     }
   ]

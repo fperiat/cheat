@@ -2,9 +2,15 @@
 .vscode/*
 !.vscode/settings.json
 !.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
 
 # Node.js
 node_modules/
+**/node_modules/
+out/
+**/out/
+*.vsix
 .vscode-test/
 
 # Byte-compiled / optimized / DLL files

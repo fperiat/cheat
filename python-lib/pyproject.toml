@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cheat-markup"
+version = "0.1.0"
+description = "Parse and render the Cheat indentation-based HTML markup language."
+readme = { text = "Cheat is an experimental, indentation-based syntax for HTML.", content-type = "text/plain" }
+requires-python = ">=3.10"
+dependencies = [
+    "lark>=1.2,<2",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cheat = ["grammar.lark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -35,7 +35,7 @@
       "end": "(:|$)",
       "endCaptures": {
         "1": {
-          "name": "keyword.operator.cheat"
+          "name": "keyword.operator.cheat.element-delimiter"
         }
       },
       "patterns": [
@@ -54,7 +54,7 @@
           "match": "(\\.)([A-Za-z_][A-Za-z0-9_-]*)",
           "captures": {
             "1": {
-              "name": "keyword.operator.cheat"
+              "name": "keyword.operator.cheat.class-separator"
             },
             "2": {
               "name": "entity.name.class.cheat"
@@ -75,6 +75,14 @@
             },
             "2": {
               "name": "variable.other.attribute-name.cheat"
+            }
+          }
+        },
+        {
+          "match": "(=)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.cheat"
             }
           }
         },
@@ -104,7 +112,7 @@
     },
     "attributeDelimiter": {
       "match": ":",
-      "name": "keyword.operator.cheat"
+      "name": "keyword.operator.cheat.element-delimiter"
     },
     "inlineText": {
       "match": "(?<=:)[ \\t]+([^\\r\\n]+)",

@@ -26,16 +26,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Install Node.js dependencies
+        working-directory: vscode-extension
         run: npm ci
 
-      - name: Install Python dependencies
-        run: python -m pip install -r requirements.txt
-
       - name: Publish to Visual Studio Marketplace
+        working-directory: vscode-extension
         run: npx @vscode/vsce publish --oidc

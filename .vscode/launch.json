@@ -6,8 +6,18 @@
       "type": "extensionHost",
       "request": "launch",
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}"
-      ]
+        "--extensionDevelopmentPath=${workspaceFolder}/vscode-extension"
+      ],
+      "preLaunchTask": "npm: compile - vscode-extension"
+    },
+    {
+      "name": "Python: pytest - python-lib",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["-v"],
+      "cwd": "${workspaceFolder}/python-lib",
+      "console": "integratedTerminal"
     }
   ]
 }

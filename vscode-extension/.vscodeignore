@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+test/**
+examples/**
+tsconfig.json
+package-lock.json
+**/*.map
+**/__pycache__/**
+**/*.py[cod]
+**/.pytest_cache/**

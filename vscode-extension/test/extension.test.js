@@ -3,6 +3,9 @@ const Module = require("node:module");
 const path = require("node:path").posix;
 const { readFile } = require("node:fs/promises");
 const test = require("node:test");
+const fsPath = require("node:path");
+const extensionRoot = fsPath.resolve(__dirname, "..");
+const examplesRoot = fsPath.join(extensionRoot, "examples");
 
 class MockUri {
   constructor(uriPath) {
@@ -83,8 +86,9 @@ class MockDocumentSymbol {
 }
 
 const providers = {};
-providers.spawn = (_command, _args, _options) => {
+providers.spawn = (_command, _args, options) => {
   providers.pythonCommand = _command;
+  providers.pythonOptions = options;
   const child = new (require("node:events").EventEmitter)();
   child.stdout = new (require("node:events").EventEmitter)();
   child.stderr = new (require("node:events").EventEmitter)();
@@ -231,7 +235,7 @@ const vscode = {
     fs: {
       async readFile(uri) {
         assert.equal(uri.path, stylesheetUri.path);
-        return readFile(path.join(process.cwd(), "examples", "article.css"));
+        return readFile(fsPath.join(examplesRoot, "article.css"));
       },
     },
   },
@@ -252,8 +256,8 @@ Module._load = function (request, parent, isMain) {
 };
 
 try {
-  require("../extension.js").activate({
-    extensionPath: process.cwd(),
+  require("../src/legacyExtension.js").activate({
+    extensionPath: extensionRoot,
     subscriptions: [],
   });
 } finally {
@@ -268,7 +272,7 @@ try {
  */
 async function createArticleDocument() {
   const source = await readFile(
-    path.join(process.cwd(), "examples", "article.cheat"),
+    fsPath.join(examplesRoot, "article.cheat"),
     "utf8"
   );
   const lines = source.split(/\r?\n/);
@@ -514,7 +518,7 @@ test("checked-in Cheat examples have no syntax error diagnostics", async () => {
     "simple-page.cheat",
   ]) {
     const source = await readFile(
-      path.join(process.cwd(), "examples", file),
+      fsPath.join(examplesRoot, file),
       "utf8"
     );
     const document = createDocument(source, `/workspace/examples/${file}`);
@@ -532,7 +536,7 @@ test("checked-in Cheat examples have no syntax error diagnostics", async () => {
 });
 
 test("the test document has no syntax error diagnostics", async () => {
-  const source = await readFile(path.join(process.cwd(), "test.cheat"), "utf8");
+  const source = await readFile(fsPath.join(examplesRoot, "test.cheat"), "utf8");
   const document = createDocument(source, "/workspace/test.cheat");
   providers.documentOpened(document);
 
@@ -547,7 +551,7 @@ test("the test document has no syntax error diagnostics", async () => {
 test("language configuration keeps the first Enter and indents on the second", async () => {
   const config = JSON.parse(
     await readFile(
-      path.join(process.cwd(), "language-configuration.json"),
+      fsPath.join(extensionRoot, "language-configuration.json"),
       "utf8"
     )
   );
@@ -562,7 +566,7 @@ test("language configuration keeps the first Enter and indents on the second", a
 
 test("Cheat documents wrap long lines with an extra indentation level", async () => {
   const manifest = JSON.parse(
-    await readFile(path.join(process.cwd(), "package.json"), "utf8")
+    await readFile(fsPath.join(extensionRoot, "package.json"), "utf8")
   );
   const defaults = manifest.contributes.configurationDefaults["[cheat]"];
 
@@ -574,7 +578,7 @@ test("the HTML preview uses the configured Python executable", async () => {
   const source = "#p: Preview me\n";
   const document = createDocument(source, "/workspace/preview.cheat");
   const manifest = JSON.parse(
-    await readFile(path.join(process.cwd(), "package.json"), "utf8")
+    await readFile(fsPath.join(extensionRoot, "package.json"), "utf8")
   );
   assert.equal(
     manifest.contributes.configuration.properties["cheat.pythonPath"].default,
@@ -590,9 +594,27 @@ test("the HTML preview uses the configured Python executable", async () => {
   providers.renderedHtml = "<p>Preview me</p>\n";
   vscode.window.activeTextEditor = { document };
 
-  await providers.previewCommand();
+  const originalPythonPath = process.env.PYTHONPATH;
+  process.env.PYTHONPATH = "existing-python-path";
+  try {
+    await providers.previewCommand();
+  } finally {
+    if (originalPythonPath === undefined) {
+      delete process.env.PYTHONPATH;
+    } else {
+      process.env.PYTHONPATH = originalPythonPath;
+    }
+  }
 
   assert.equal(providers.pythonCommand, "C:\\Python\\python.exe");
+  assert.equal(providers.pythonOptions.cwd, extensionRoot);
+  assert.deepEqual(
+    providers.pythonOptions.env.PYTHONPATH.split(fsPath.delimiter),
+    [
+      fsPath.resolve(extensionRoot, "..", "python-lib", "src"),
+      "existing-python-path",
+    ]
+  );
 });
 
 test("the HTML preview button renders and refreshes the active Cheat document", async () => {
@@ -643,7 +665,7 @@ test("the HTML preview button renders and refreshes the active Cheat document", 
 
 test("Ctrl+S refreshes the preview webview without overriding editor save", async () => {
   const manifest = JSON.parse(
-    await readFile(path.join(process.cwd(), "package.json"), "utf8")
+    await readFile(fsPath.join(extensionRoot, "package.json"), "utf8")
   );
   const binding = manifest.contributes.keybindings.find(
     (item) => item.command === "cheat.refreshHtmlPreview"
@@ -654,5 +676,102 @@ test("Ctrl+S refreshes the preview webview without overriding editor save", asyn
   assert.equal(
     binding.when,
     "activeWebviewPanelId == cheatHtmlPreview"
+  );
+});
+
+test("Cheat Dark token opacities match the Cheat syntax scopes", async () => {
+  const theme = JSON.parse(
+    await readFile(
+      fsPath.join(extensionRoot, "themes", "cheat-dark-theme.json"),
+      "utf8"
+    )
+  );
+  const grammar = JSON.parse(
+    await readFile(
+      fsPath.join(extensionRoot, "syntaxes", "cheat.tmLanguage.json"),
+      "utf8"
+    )
+  );
+  const colors = new Map(
+    theme.tokenColors.flatMap(({ scope, settings }) =>
+      scope.map((name) => [name, settings.foreground])
+    )
+  );
+
+  assert.equal(colors.get("keyword.operator.cheat"), "#F09402B3");
+  assert.equal(
+    colors.get("keyword.operator.cheat.element-delimiter"),
+    "#F09402FF"
+  );
+  assert.equal(
+    colors.get("keyword.operator.cheat.class-separator"),
+    "#F09402FF"
+  );
+  assert.equal(colors.get("keyword.operator.element.cheat"), "#FE9044FF");
+  assert.equal(colors.get("entity.name.tag.cheat"), "#02C0FFFF");
+  assert.equal(colors.get("entity.name.class.cheat"), "#02FF74FF");
+  assert.equal(
+    colors.get("variable.other.attribute-name.cheat"),
+    "#9CDCFEB3"
+  );
+  assert.equal(colors.get("string.unquoted.cheat"), "#CCCCCCB3");
+  assert.equal(colors.get("comment.line.cheat"), "#6A995580");
+
+  const element = grammar.repository.element;
+  assert.equal(
+    element.endCaptures["1"].name,
+    "keyword.operator.cheat.element-delimiter"
+  );
+  assert.ok(
+    element.patterns.some(
+      ({ captures }) =>
+        captures?.["1"]?.name === "keyword.operator.cheat.class-separator"
+    )
+  );
+  assert.ok(
+    grammar.repository.attributeLine.patterns.some(
+      ({ match, captures }) =>
+        match === "(=)" &&
+        captures?.["1"]?.name === "keyword.operator.cheat"
+    )
+  );
+
+  const preview = await readFile(
+    fsPath.join(extensionRoot, "static", "scientific-paper-preview.svg"),
+    "utf8"
+  );
+  const paperStyles = await readFile(
+    fsPath.join(examplesRoot, "scientific-paper.css"),
+    "utf8"
+  );
+  assert.match(paperStyles, /\.scientific-paper p\s*\{[^}]*text-align:\s*justify;/);
+  assert.match(paperStyles, /\.abstract p\s*\{[^}]*text-align:\s*justify;/);
+  assert.match(preview, /\.code-comment\s*\{\s*fill:\s*#6A995580;/);
+  assert.match(preview, /\.code-attribute\s*\{\s*fill:\s*#9CDCFEB3;/);
+  assert.match(preview, /\.code-operator-strong\s*\{\s*fill:\s*#F09402FF;/);
+  assert.match(preview, /#: HTML head setup skipped \(inline excerpt\)/);
+  assert.match(preview, /class="code-line-number">\.\.\.<\/text>/);
+  assert.doesNotMatch(preview, /class="code-comment">\.\.\.<\/text>/);
+  assert.match(
+    preview,
+    /y="578"[^>]*><tspan class="code-marker">#<\/tspan><tspan class="code-tag">p<\/tspan><tspan class="code-operator-strong">:<\/tspan><\/text>\s*<text x="24" y="604" class="code-line-number">51<\/text><text x="172" y="604" class="code-text">This note illustrates the local convergence of Newton's method for<\/text>\s*<text x="24" y="630" class="code-line-number">52<\/text><text x="172" y="630" class="code-text">computing the square root of two\. Starting\.\.\.<\/text>/
+  );
+  assert.doesNotMatch(preview, /class="editor-guide"/);
+  assert.equal(
+    (preview.match(/<line[^>]*class="editor-gutter-border"/g) || []).length,
+    1
+  );
+  assert.match(preview, /<rect x="0" y="70" width="720" height="690"/);
+  assert.match(preview, /<rect x="752" y="70" width="656" height="690"/);
+  assert.match(preview, /font-family="'STIX Two Text'/);
+  assert.doesNotMatch(preview, /font-family="system-ui, sans-serif"/);
+  assert.doesNotMatch(paperStyles, /\.eyebrow\s*\{[^}]*font-family:\s*system-ui/);
+  assert.match(preview, /x="1080" y="195" text-anchor="middle"/);
+  assert.match(preview, /<svg[^>]*x="800" y="638" width="560"/);
+  assert.match(preview, /data-mml-node="mfrac"/);
+  assert.ok(
+    preview.includes(
+      String.raw`data-latex="x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}`
+    )
   );
 });

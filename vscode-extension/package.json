@@ -24,16 +24,25 @@
   "engines": {
     "vscode": "^1.83.0"
   },
-  "main": "./extension.js",
+  "main": "./out/extension.js",
   "scripts": {
-    "test": "node --test tests/extension.test.js && python -m unittest discover -s tests -v",
-    "vscode:prepublish": "npm test"
+    "compile": "tsc -p .",
+    "test": "npm run compile && node --test test/extension.test.js && python -m pytest -q test/test_scientific_paper.py",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
   },
   "dependencies": {
+    "@vscode/python-extension": "1.0.4",
     "vscode-html-languageservice": "^5.6.2"
   },
-  "activationEvents": [
-    "onLanguage:cheat"
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "@types/vscode": "^1.83.0",
+    "@vscode/vsce": "^3.3.2",
+    "typescript": "^5.8.3"
+  },
+  "extensionDependencies": [
+    "ms-python.python"
   ],
   "categories": [
     "Programming Languages",
@@ -48,6 +57,10 @@
       {
         "command": "cheat.refreshHtmlPreview",
         "title": "Refresh Cheat HTML Preview"
+      },
+      {
+        "command": "cheat.checkPythonLibrary",
+        "title": "Cheat: Check Python Library"
       }
     ],
     "keybindings": [

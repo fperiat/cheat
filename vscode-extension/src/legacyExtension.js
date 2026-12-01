@@ -1,5 +1,6 @@
 const { getDefaultHTMLDataProvider } = require("vscode-html-languageservice");
 const { spawn } = require("node:child_process");
+const fs = require("node:fs");
 const path = require("node:path");
 
 const MATHJAX_SCRIPT_SOURCE =
@@ -957,13 +958,31 @@ function createDefinitionProvider(vscode) {
  */
 function renderCheatToHtml(source, extensionPath, pythonPath) {
   return new Promise((resolve, reject) => {
+    const localPythonSource = path.resolve(
+      extensionPath,
+      "..",
+      "python-lib",
+      "src"
+    );
+    const env = { ...process.env };
+
+    if (fs.existsSync(path.join(localPythonSource, "cheat", "__init__.py"))) {
+      const pythonPathKey = Object.keys(env).find(
+        (key) => key.toLowerCase() === "pythonpath"
+      );
+      const currentPythonPath = pythonPathKey ? env[pythonPathKey] : undefined;
+      env[pythonPathKey || "PYTHONPATH"] = [localPythonSource, currentPythonPath]
+        .filter(Boolean)
+        .join(path.delimiter);
+    }
+
     const childProcess = spawn(
       pythonPath,
       [
         "-c",
         "import sys; from cheat.html import to_html; sys.stdout.write(to_html(sys.stdin.read()))",
       ],
-      { cwd: extensionPath, windowsHide: true }
+      { cwd: extensionPath, env, windowsHide: true }
     );
     let output = "";
     let errors = "";
@@ -1254,7 +1273,7 @@ function activate(context) {
 
   const showPreviewError = async (error) => {
     await vscode.window.showErrorMessage(
-      `Unable to preview Cheat as HTML. Ensure Python and the dependencies in requirements.txt are installed. ${error.message}`
+      `Unable to preview Cheat as HTML. Ensure the Cheat Python package is installed in the selected Python environment. ${error.message}`
     );
   };
 

@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "npm: compile - vscode-extension",
+      "type": "npm",
+      "script": "compile",
+      "path": "vscode-extension",
+      "group": "build",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "npm: test - vscode-extension",
+      "type": "npm",
+      "script": "test",
+      "path": "vscode-extension",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Python: pytest - python-lib",
+      "type": "process",
+      "command": "python",
+      "args": ["-m", "pytest", "-v"],
+      "options": {
+        "cwd": "${workspaceFolder}/python-lib"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

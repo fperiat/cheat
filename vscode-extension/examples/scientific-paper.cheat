@@ -16,7 +16,7 @@
 
         #title: An Illustrative Convergence Analysis of Newton's Method
 
-        #script:
+        #script
         |defer
         |src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"
 
@@ -112,7 +112,7 @@
                                 #th:
                                 |scope="col"
 
-                                    x_k
+                                    \(x_k\)
                         #tbody:
 
                             #tr:

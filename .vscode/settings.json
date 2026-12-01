@@ -1,5 +1,9 @@
 {
   "editor.multiCursorModifier": "ctrlCmd",
+  "python.analysis.extraPaths": ["python-lib/src"],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": ["python-lib/tests"],
   "[cheat]": {
     "editor.stickyScroll.enabled": true,
     "editor.stickyScroll.defaultModel": "outlineModel"
