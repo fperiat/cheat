@@ -3,9 +3,11 @@ name: Python CI
 on:
   push:
     paths:
+      - ".github/workflows/python-ci.yml"
       - "python-lib/**"
   pull_request:
     paths:
+      - ".github/workflows/python-ci.yml"
       - "python-lib/**"
 
 jobs:
@@ -15,6 +17,9 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:

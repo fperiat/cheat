@@ -3,15 +3,20 @@ name: VS Code Extension CI
 on:
   push:
     paths:
+      - ".github/workflows/vscode-ci.yml"
       - "vscode-extension/**"
   pull_request:
     paths:
+      - ".github/workflows/vscode-ci.yml"
       - "vscode-extension/**"
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
