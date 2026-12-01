@@ -7,11 +7,15 @@ on:
 
 jobs:
   publish:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     steps:
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Check out the repository
         uses: actions/checkout@v4
         with:
