@@ -1,0 +1,38 @@
+start: statement*
+
+?statement: element
+          | text
+          | comment
+          | _NL
+
+element: element_head _NL attribute_line*
+       | element_head ":" [inline_body] _NL attribute_line* [_INDENT statement+ _DEDENT]
+
+element_head: "#" TAG class_modifier*
+
+class_modifier: "." NAME
+
+attribute_line: "|" attribute [":"] _NL
+
+attribute: NAME ["=" attribute_value]
+
+?attribute_value: ESCAPED_STRING
+                | BARE_VALUE
+
+inline_body: _WS INLINE_TEXT
+
+text: TEXT_LINE _NL
+comment: "#:" [INLINE_TEXT] _NL comment_continuation*
+comment_continuation: "|" _WS INLINE_TEXT _NL
+
+_NL: /(\r?\n[ \t]*)+/
+_WS: /[ \t]+/
+
+TAG: /[A-Za-z][A-Za-z0-9-]*/
+NAME: /[A-Za-z_][A-Za-z0-9_-]*/
+BARE_VALUE: /[^\s:"'=<>`|]+/
+INLINE_TEXT: /[^\r\n]+/
+TEXT_LINE: /[^#|\r\n][^\r\n]*/
+
+%import common.ESCAPED_STRING
+%declare _INDENT _DEDENT

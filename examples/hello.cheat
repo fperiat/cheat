@@ -1,0 +1,28 @@
+#html:
+|lang="en"
+    #head:
+        #title: Hello
+
+    #body:
+        #main.container.element:
+
+            #div.card.brand:
+                #h2: Welcome
+
+                #p: This is a simple example of Cheat.
+
+            #hr
+
+            #: This is a single line comment
+            |  This is a multi-line comment
+            |  It can span multiple lines.
+            
+            This is a text node.
+
+            #img
+            |src="/logo.png"
+            |alt="Logo"
+            |width=100
+            |height=100
+
+            

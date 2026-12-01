@@ -1,0 +1,10 @@
+{
+  "iconDefinitions": {
+    "_cheat": {
+      "iconPath": "../static/icon.png"
+    }
+  },
+  "fileExtensions": {
+    "cheat": "_cheat"
+  }
+}

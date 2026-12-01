@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="stylesheet" href="scientific-paper.css"/>
+        <title>An Illustrative Convergence Analysis of Newton's Method</title>
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+    </head>
+    <body>
+        <main>
+            <article class="scientific-paper">
+                <header class="paper-header">
+                    <p class="eyebrow">Methods note</p>
+                    <h1>An Illustrative Convergence Analysis of Newton's Method</h1>
+                    <p class="author">Example Author</p>
+                    <p class="affiliation">Illustrative Methods Group</p>
+                    <p class="date">
+                        <time datetime="2026-12-01">December 1, 2026</time>
+                    </p>
+                </header>
+                <section class="abstract">
+                    <h2>Abstract</h2>
+                    <p>This note illustrates the local convergence of Newton's method for computing the square root of two. Starting from a positive initial value, the iteration converges quadratically to the root. The example is mathematical and illustrative; it does not report empirical research.</p>
+                </section>
+                <section>
+                    <h2>1. Introduction</h2>
+                    <p>Root-finding methods are used to approximate solutions to nonlinear equations. This example considers the positive solution of \(f(x)=x^2-2=0\), which is \(\sqrt{2}\).</p>
+                    <p>Newton's method updates an estimate using the function and its derivative:</p>
+                    <div class="equation">
+                        \[
+                        x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}
+                        \tag{1}
+                        \]
+                    </div>
+                    <p>Equation (1) provides the general iteration used below.</p>
+                </section>
+                <section>
+                    <h2>2. Method</h2>
+                    <p>For \(f(x)=x^2-2\), the derivative is \(f'(x)=2x\). Substituting these expressions into Equation (1) gives:</p>
+                    <div class="equation">
+                        \[
+                        x_{k+1} = \frac{1}{2}\left(x_k + \frac{2}{x_k}\right)
+                        \tag{2}
+                        \]
+                    </div>
+                    <p>We use \(x_0=1\). For positive iterates, the error \(e_k=|x_k-\sqrt{2}|\) satisfies:</p>
+                    <div class="equation">
+                        \[
+                        e_{k+1} = \frac{e_k^2}{2x_k}
+                        \tag{3}
+                        \]
+                    </div>
+                    <p>As \(x_k\) approaches \(\sqrt{2}\), Equation (3) implies quadratic convergence.</p>
+                </section>
+                <section>
+                    <h2>3. Results</h2>
+                    <p>Applying Equation (2) from \(x_0=1\) gives the following initial iterates:</p>
+                    <table class="iterations">
+                        <caption>Initial Newton iterates for the square root of two.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">k</th>
+                                <th scope="col">x<sub>k</sub></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>0</td><td>1.0000000</td></tr>
+                            <tr><td>1</td><td>1.5000000</td></tr>
+                            <tr><td>2</td><td>1.4166667</td></tr>
+                            <tr><td>3</td><td>1.4142157</td></tr>
+                        </tbody>
+                    </table>
+                    <p>The iterates approach \(\sqrt{2}\approx 1.4142136\), with the error decreasing rapidly after the first steps.</p>
+                </section>
+                <section>
+                    <h2>4. Discussion</h2>
+                    <p>The recurrence demonstrates the characteristic rapid local convergence of Newton's method. Its use requires a nonzero derivative and a starting point in a region where the iteration remains well behaved; convergence is not guaranteed for every initial value.</p>
+                </section>
+                <section>
+                    <h2>5. Conclusion</h2>
+                    <p>This compact example combines an academic article structure with TeX-style inline and display mathematics. It illustrates how a Cheat document can describe a typeset scientific paper without embedding HTML closing tags.</p>
+                </section>
+                <footer class="paper-footer">
+                    <p>Illustrative example; no empirical data or external references are used.</p>
+                </footer>
+            </article>
+        </main>
+    </body>
+</html>

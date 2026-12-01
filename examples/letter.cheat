@@ -1,0 +1,45 @@
+#html:
+|lang="en"
+    #head:
+        #meta
+        |charset="utf-8"
+        #meta
+        |name="viewport"
+        |content="width=device-width, initial-scale=1"
+        #link
+        |rel="stylesheet"
+        |href="letter.css"
+        #title: Letter - Meeting Request
+
+    #body:
+        #main:
+            #article.letter:
+                #header:
+                    #address.sender:
+                        #p: Morgan Lee
+                        #p: 24 Cedar Lane
+                        #p: Portland, OR 97205
+
+                    #p.date:
+                        #time:
+                        |datetime="2026-12-01"
+                            December 1, 2026
+
+                    #h1: Meeting Request
+
+                #section.recipient:
+                    #address:
+                        #p: Ms. Elena Rivera
+                        #p: Northstar Community Library
+                        #p: 100 Market Street
+                        #p: Portland, OR 97204
+
+                #section.letter-body:
+                    #p: Dear Ms. Rivera,
+                    #p: I am writing to ask whether we could meet to discuss hosting a community talk about local hiking trails at the library.
+                    #p: I would be happy to share a short presentation and answer questions from visitors. Please let me know if there is a convenient time in the coming weeks.
+                    #p: Thank you for considering my request. I look forward to hearing from you.
+
+                #footer:
+                    #p: Sincerely,
+                    #p.signature: Morgan Lee

@@ -1,0 +1,92 @@
+{
+  "name": "Cheat Light",
+  "type": "light",
+  "colors": {
+    "editor.background": "#FAFAF8",
+    "editor.foreground": "#24292F",
+    "editorLineNumber.foreground": "#8C959F",
+    "editorCursor.foreground": "#0550AE",
+    "editor.selectionBackground": "#DDF4FF",
+    "editorIndentGuide.background": "#EAECEF",
+    "editorStickyScroll.background": "#F1F1EE",
+    "editorStickyScroll.border": "#D0D7DE"
+  },
+  "tokenColors": [
+    {
+      "name": "Cheat comments",
+      "scope": ["comment.line.cheat"],
+      "settings": {
+        "foreground": "#6A737D",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Cheat delimiters",
+      "scope": ["keyword.operator.cheat"],
+      "settings": {
+        "foreground": "#9A6700",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Cheat element markers",
+      "scope": ["keyword.operator.element.cheat"],
+      "settings": {
+        "foreground": "#9A6700"
+      }
+    },
+    {
+      "name": "Cheat element names",
+      "scope": ["entity.name.tag.cheat"],
+      "settings": {
+        "foreground": "#0550AE",
+        "fontStyle": "bold underline"
+      }
+    },
+    {
+      "name": "Cheat classes",
+      "scope": ["entity.name.class.cheat"],
+      "settings": {
+        "foreground": "#8250DF",
+        "fontStyle": "underline"
+      }
+    },
+    {
+      "name": "Cheat attribute names",
+      "scope": ["variable.other.attribute-name.cheat"],
+      "settings": {
+        "foreground": "#953800",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Cheat quoted strings",
+      "scope": ["string.quoted.double.cheat"],
+      "settings": {
+        "foreground": "#0A3069",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Cheat unquoted attribute values",
+      "scope": ["string.unquoted.attribute-value.cheat"],
+      "settings": {
+        "foreground": "#0A3069"
+      }
+    },
+    {
+      "name": "Cheat unquoted values and inline text",
+      "scope": ["string.unquoted.cheat"],
+      "settings": {
+        "foreground": "#24292F"
+      }
+    },
+    {
+      "name": "Cheat escape sequences",
+      "scope": ["constant.character.escape.cheat"],
+      "settings": {
+        "foreground": "#CF222E"
+      }
+    }
+  ]
+}

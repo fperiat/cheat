@@ -1,0 +1,94 @@
+:root {
+    color-scheme: light;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #302d29;
+    background: #e9e5dc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 20rem;
+    margin: 0;
+    line-height: 1.7;
+}
+
+main {
+    width: min(100% - 2rem, 54rem);
+    margin: clamp(1rem, 6vw, 4rem) auto;
+}
+
+.letter {
+    padding: clamp(1.5rem, 7vw, 5rem);
+    border: 1px solid #ded8cc;
+    background: #fffefa;
+    box-shadow: 0 1.25rem 3.5rem rgb(48 45 41 / 12%);
+}
+
+.letter header {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid #e6e0d5;
+}
+
+.letter address {
+    font-style: normal;
+}
+
+.sender {
+    color: #58544d;
+}
+
+.sender p,
+.recipient p {
+    margin: 0.15rem 0;
+}
+
+.date {
+    margin: 1.5rem 0;
+    color: #746d62;
+    text-align: right;
+}
+
+.letter h1 {
+    margin: 0;
+    color: #354b46;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+}
+
+.recipient {
+    margin: 2rem 0;
+}
+
+.letter-body p {
+    margin: 1.25rem 0;
+}
+
+.letter footer {
+    margin-top: 2.5rem;
+}
+
+.letter footer p {
+    margin: 0.25rem 0;
+}
+
+.letter footer .signature {
+    margin-top: 0.75rem;
+    color: #354b46;
+    font-family: "Segoe Script", "Bradley Hand", cursive;
+    font-size: 1.3rem;
+}
+
+@media (max-width: 38rem) {
+    main {
+        width: 100%;
+        margin: 0;
+    }
+
+    .letter {
+        min-height: 100vh;
+        border: 0;
+    }
+}

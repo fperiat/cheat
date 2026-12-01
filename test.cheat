@@ -1,0 +1,44 @@
+#html.page:
+|lang="en"
+|data-version=1
+
+    #head:
+
+        #title: Cheat syntax highlighting test
+
+        #meta
+        |charset="utf-8"
+        |required
+
+    #body:
+    
+        #main.container.content:
+            #: A single-line comment.
+            #: A continued comment begins here.
+            |  This is the continuation line.
+            |  It remains part of the comment.
+
+            #h1.title: Elements, classes, and inline text
+
+            This is a plain text node.
+
+            #section.card.featured:
+
+                #p: Quoted values may contain spaces.
+
+                #a.button:
+                |href="/docs/getting-started"
+                |target=_blank
+                    Read the documentation
+
+                #img
+                |src="/images/example.png"
+                |alt="An example image"
+                |width=320
+                
+                #input
+                |type="text"
+                |name="query"
+                |required
+
+            #hr

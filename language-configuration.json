@@ -1,0 +1,45 @@
+{
+  "comments": {
+    "lineComment": "#:"
+  },
+  "autoClosingPairs": [
+    {
+      "open": "\"",
+      "close": "\"",
+      "notIn": [
+        "comment"
+      ]
+    }
+  ],
+  "surroundingPairs": [
+    [
+      "\"",
+      "\""
+    ]
+  ],
+  "wordPattern": "[A-Za-z_][A-Za-z0-9_-]*",
+  "indentationRules": {
+    "increaseIndentPattern": "^[ \\t]*#[A-Za-z][A-Za-z0-9-]*(?:\\.[A-Za-z_][A-Za-z0-9_-]*)*:[ \\t]*[^\\r\\n]*$"
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "^[ \\t]*#[A-Za-z][A-Za-z0-9-]*(?:\\.[A-Za-z_][A-Za-z0-9_-]*)*:[ \\t]*[^\\r\\n]*$",
+      "action": {
+        "indent": "none"
+      }
+    },
+    {
+      "beforeText": "^[ \\t]*\\|[A-Za-z_][A-Za-z0-9_-]*(?:[ \\t]*=[^\\r\\n]*)?[ \\t]*:?$",
+      "action": {
+        "indent": "none"
+      }
+    },
+    {
+      "beforeText": "^[ \\t]*$",
+      "previousLineText": "^[ \\t]*(?:#[A-Za-z][A-Za-z0-9-]*(?:\\.[A-Za-z_][A-Za-z0-9_-]*)*:[ \\t]*[^\\r\\n]*|\\|[A-Za-z_][A-Za-z0-9_-]*(?:[ \\t]*=[^\\r\\n]*)?[ \\t]*:?)$",
+      "action": {
+        "indent": "indent"
+      }
+    }
+  ]
+}

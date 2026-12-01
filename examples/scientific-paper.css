@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+:root {
+    color-scheme: light;
+    font-family: "STIX Two Text", "Latin Modern Roman", "Computer Modern", "Times New Roman", serif;
+    color: #242424;
+    background: #e9e9e9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 20rem;
+    margin: 0;
+    line-height: 1.65;
+}
+
+main {
+    width: min(100% - 2rem, 52rem);
+    margin: 1.25rem auto 2.5rem;
+}
+
+.scientific-paper {
+    padding: clamp(1.5rem, 6vw, 3.5rem);
+    border: 1px solid #d5d5d5;
+    background: #fff;
+    box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 10%);
+}
+
+.paper-header {
+    margin-bottom: 2rem;
+    padding: 1rem 0 1.5rem;
+    text-align: center;
+}
+
+.scientific-paper .paper-header p {
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 0.65rem;
+    font-family: system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.paper-header h1 {
+    max-width: 38rem;
+    margin: 0 auto 1rem;
+    padding: 0.75rem 0;
+    border-block: 1px solid #8a8a8a;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.author,
+.affiliation,
+.date {
+    margin: 0.2rem 0;
+    text-align: center;
+}
+
+.author {
+    margin-top: 1.1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.affiliation,
+.date {
+    color: #5a5a5a;
+    font-size: 0.95rem;
+}
+
+.scientific-paper section {
+    margin: 2rem 0;
+}
+
+.scientific-paper h2 {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.scientific-paper p {
+    margin: 0.85rem 0;
+    text-align: justify;
+    text-wrap: pretty;
+}
+
+.abstract {
+    padding: 1rem 1.25rem;
+    border-block: 1px solid #bdbdbd;
+    font-size: 0.95rem;
+}
+
+.abstract h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.abstract p {
+    margin-bottom: 0;
+    font-style: italic;
+}
+
+.equation {
+    margin: 1.5rem 0;
+    padding: 0.5rem 0;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.equation mjx-container[display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.iterations {
+    width: min(100%, 28rem);
+    margin: 1.5rem auto;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.iterations caption {
+    margin-bottom: 0.5rem;
+    color: #4c4c4c;
+    font-size: 0.9rem;
+}
+
+.iterations th,
+.iterations td {
+    padding: 0.4rem 0.9rem;
+    border-bottom: 1px solid #d6d6d6;
+    text-align: right;
+}
+
+.iterations th {
+    border-top: 1px solid #555;
+    border-bottom: 2px solid #555;
+    font-weight: 600;
+}
+
+.iterations th:first-child,
+.iterations td:first-child {
+    text-align: center;
+}
+
+.paper-footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #bdbdbd;
+    color: #5a5a5a;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.paper-footer p {
+    text-align: center;
+}
+
+@media (max-width: 38rem) {
+    main {
+        width: 100%;
+        margin: 0;
+    }
+
+    .scientific-paper {
+        min-height: 100vh;
+        border: 0;
+        padding: 1.25rem;
+    }
+
+    .paper-header {
+        padding-top: 0.75rem;
+    }
+}

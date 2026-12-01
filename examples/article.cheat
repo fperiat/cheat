@@ -1,0 +1,53 @@
+#html:
+|lang="en"
+    #head:
+        #meta
+        |charset="utf-8"
+        #meta
+        |name="viewport"
+        |content="width=device-width, initial-scale=1"
+        #link
+        |rel="stylesheet"
+        |href="article.css"
+        #title: A Quiet Morning on the Trail
+
+    #body:
+        #header.site-header:
+            #a.brand:
+            |href="/"
+                Field Journal
+
+        #main:
+            #article.post:
+                #header.post-header:
+                    #p.eyebrow: Trail Notes
+                    #h1: A Quiet Morning on the Trail
+                    #p.byline:
+                        By
+                        #a:
+                        |href="/authors/jordan-lee"
+                            Jordan Lee
+                        #time:
+                        |datetime="2026-04-14"
+                            April 14, 2026
+
+                #figure:
+                    #img
+                    |src="https://upload.wikimedia.org/wikipedia/commons/9/90/Forest_sunrise.jpg"
+                    |alt="A trail winding through a quiet forest"
+                    #figcaption: The forest trail just after sunrise.
+
+                #section:
+                    #p.lead: The best part of an early hike is hearing the forest wake up around you.
+                    #h2: Setting out before sunrise
+                    #p: We reached the trailhead while the sky was still pale. The air was cool, and the path was empty.
+                    #p: By the time the sunlight reached the trees, we had already crossed the ridge and found a quiet place to rest.
+
+                #footer.post-footer:
+                    #p: Filed under
+                    #a.tag:
+                    |href="/topics/hiking"
+                        Hiking
+
+        #footer.site-footer:
+            #p: Field Journal - Stories from outside

@@ -1,0 +1,7 @@
+{
+  "editor.multiCursorModifier": "ctrlCmd",
+  "[cheat]": {
+    "editor.stickyScroll.enabled": true,
+    "editor.stickyScroll.defaultModel": "outlineModel"
+  }
+}

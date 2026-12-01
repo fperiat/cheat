@@ -1,0 +1,140 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #172b3a;
+    background: #f5f8fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 20rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 3px solid #e08b36;
+    outline-offset: 4px;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 1.25rem clamp(1rem, 5vw, 3rem);
+}
+
+.brand {
+    color: #174e67;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    color: #405768;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #147d83;
+}
+
+main {
+    width: min(100% - 2rem, 68rem);
+    margin: 2rem auto 4rem;
+}
+
+.hero {
+    padding: clamp(2rem, 8vw, 6rem);
+    border-radius: 1.5rem;
+    color: #fff;
+    background: linear-gradient(120deg, #174e67, #147d83);
+}
+
+.hero h1 {
+    max-width: 15ch;
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 1.05;
+}
+
+.hero p {
+    max-width: 42rem;
+    margin: 1.25rem 0 0;
+    color: #e0f2f1;
+    font-size: 1.15rem;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.8rem 1.2rem;
+    border-radius: 999px;
+    color: #173c4d;
+    background: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button:hover {
+    background: #e0f2f1;
+}
+
+.featured {
+    margin-top: 2rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid #dce6ea;
+    border-radius: 1.25rem;
+    background: #fff;
+}
+
+.featured h2 {
+    margin-top: 0;
+    color: #174e67;
+    font-size: 1.75rem;
+}
+
+.site-footer {
+    padding: 1.5rem 1rem;
+    color: #526977;
+    background: #e8eff2;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+@media (max-width: 38rem) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    nav ul {
+        gap: 1rem;
+    }
+}

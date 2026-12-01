@@ -1,0 +1,118 @@
+{
+  "scopeName": "source.cheat",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#element"
+    },
+    {
+      "include": "#attributeLine"
+    },
+    {
+      "include": "#inlineText"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.cheat",
+      "begin": "^[ \\t]*(#:)",
+      "end": "^(?![ \\t]*\\|[ \\t]+\\S)",
+      "patterns": [
+        {
+          "match": "^[ \\t]*(\\|)[ \\t]+.*$",
+          "captures": {
+            "1": {
+              "name": "comment.line.cheat"
+            }
+          }
+        }
+      ]
+    },
+    "element": {
+      "begin": "^[ \\t]*(?=#)",
+      "end": "(:|$)",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.operator.cheat"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(#)([A-Za-z][A-Za-z0-9-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.element.cheat"
+            },
+            "2": {
+              "name": "entity.name.tag.cheat"
+            }
+          }
+        },
+        {
+          "match": "(\\.)([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.cheat"
+            },
+            "2": {
+              "name": "entity.name.class.cheat"
+            }
+          }
+        }
+      ]
+    },
+    "attributeLine": {
+      "begin": "^[ \\t]*(?=\\|)",
+      "end": "$",
+      "patterns": [
+        {
+          "match": "(\\|)([A-Za-z_][A-Za-z0-9_-]*)(?=[ \\t]*(?:=|:|$))",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.cheat"
+            },
+            "2": {
+              "name": "variable.other.attribute-name.cheat"
+            }
+          }
+        },
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.cheat",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.cheat"
+            }
+          ]
+        },
+        {
+          "match": "(?<==)([^\\s:\"'=<>`|]+)",
+          "captures": {
+            "1": {
+              "name": "string.unquoted.attribute-value.cheat"
+            }
+          }
+        },
+        {
+          "include": "#attributeDelimiter"
+        }
+      ]
+    },
+    "attributeDelimiter": {
+      "match": ":",
+      "name": "keyword.operator.cheat"
+    },
+    "inlineText": {
+      "match": "(?<=:)[ \\t]+([^\\r\\n]+)",
+      "captures": {
+        "1": {
+          "name": "string.unquoted.cheat"
+        }
+      }
+    }
+  }
+}
